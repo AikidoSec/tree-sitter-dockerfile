@@ -21,17 +21,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
       - name: Set up tree-sitter
-        uses: tree-sitter/setup-action/cli@v1
+        uses: tree-sitter/setup-action@82b255ba7408ae2a2ec3f3a697ec211bff912f2a # v1
         with:
           tree-sitter-ref: v0.21.0
       - name: Run tests
-        uses: tree-sitter/parser-test-action@v2
+        uses: tree-sitter/parser-test-action@aba4a3de737f86f8ce83be38166a1ab521d4c960 # v2
         with:
           test-rust: ${{runner.os == 'Linux'}}
       - name: Parse examples
         id: examples
         continue-on-error: true
-        uses: tree-sitter/parse-action@v4
+        uses: tree-sitter/parse-action@f44ffa94f802024f27e821a72e6f2f3efc5dd521 # v4
         with:
           files: examples/*
       - uses: actions/upload-artifact@v4
